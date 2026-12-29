@@ -1,10 +1,10 @@
 {
-  "latestVersion": "3.1.1",
+  "latestVersion": "3.1.2",
   "minimumVersion": "3.1",
   "mandatoryUpdate": false,
   "maintenance": false,
-  "downloadUrl": "https://SEU-ENDERECO/Para_meu_amor_Luana_3.1.1.apk",
-  "changelog": "Cada morador da Vila Viva ganhou aparência própria. Henrique, Luana e Snoopy continuam do jeitinho deles.",
+  "downloadUrl": "",
+  "changelog": "Central de Atualizações ativa: o jogo agora confere novidades sozinho. NPCs com aparências próprias.",
   "message": "Uma nova versão de Luana até Henrique está disponível. Atualize o jogo para continuar sua aventura.",
   "maintenanceMessage": "Luana até Henrique está passando por uma atualização. Volte em breve para continuar sua jornada.",
   "serverStatus": "online"
