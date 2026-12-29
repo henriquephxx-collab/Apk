@@ -1,10 +1,10 @@
 {
-  "latestVersion": "3.2",
-  "minimumVersion": "3.2",
+  "latestVersion": "3.2.1",
+  "minimumVersion": "3.2.1",
   "mandatoryUpdate": true,
   "maintenance": false,
-  "downloadUrl": "https://github.com/henriquephxx-collab/Apk/releases/download/v3.2/Para_meu_amor_Luana_3.2.apk",
-  "changelog": "Nova campanha As Memórias Esquecidas: 4 regiões, chefões novos, vilões magos, guerreiros e mestres, gráficos melhorados e contador atualizado. Atenção: desinstale a versão antiga antes de instalar esta.",
+  "downloadUrl": "https://github.com/henriquephxx-collab/Apk/releases/download/v3.2.1/Para_meu_amor_Luana_3.2.1.apk",
+  "changelog": "Correções: botão de habilidade não cobre mais mensagens nem o analógico; cartinhas com mensagens novas. Campanha As Memórias Esquecidas, vilões magos/guerreiros/mestres e contador atualizado.",
   "message": "Uma nova versão de Luana até Henrique está disponível. Atualize o jogo para continuar sua aventura. Se a instalação falhar, desinstale a versão antiga primeiro e instale esta.",
   "maintenanceMessage": "Luana até Henrique está passando por uma atualização. Volte em breve para continuar sua jornada.",
   "serverStatus": "online"
