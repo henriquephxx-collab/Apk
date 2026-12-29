@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de Atualizações — Luana até Henrique</title>
+<style>
+ body{font-family:system-ui,sans-serif;background:#1c0f2e;color:#ffe9f4;margin:0;padding:18px}
+ main{max-width:620px;margin:auto;background:#2c1850;border:3px solid #d9b45a;border-radius:16px;padding:18px}
+ h1{font-size:22px;color:#ffd6ec} label{display:block;margin:12px 0 4px;font-weight:700}
+ input,textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:9px;border:2px solid #d9b45a;background:#160a24;color:#fff}
+ .linha{display:flex;gap:14px;align-items:center;margin:12px 0}.linha input{width:auto}
+ button{width:100%;padding:13px;margin:8px 0;border-radius:11px;border:2px solid #d9b45a;background:#b8356a;color:#fff;font-weight:800;cursor:pointer}
+ button.secundario{background:#3a2266} #resultado{white-space:pre-wrap;background:#0007;border-radius:10px;padding:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>💕 Central de Atualizações</h1>
+<p>Este painel altera o manifesto que o jogo lê. O token administrativo fica só aqui e no servidor — nunca dentro do APK.</p>
+<label>Token administrativo (só para salvar no servidor)</label>
+<input id="token" type="password" autocomplete="off" placeholder="ADMIN_TOKEN do servidor">
+<label>Versão mais recente</label><input id="latestVersion" value="3.1">
+<label>Versão mínima permitida (abaixo disso, bloqueia)</label><input id="minimumVersion" value="3.1">
+<label>Endereço oficial de download do APK (https)</label><input id="downloadUrl" placeholder="https://.../Para_meu_amor_Luana_3.1.apk">
+<label>Descrição da atualização</label><textarea id="changelog" rows="3"></textarea>
+<label>Mensagem de atualização obrigatória</label><textarea id="message" rows="2">Uma nova versão de Luana até Henrique está disponível. Atualize o jogo para continuar sua aventura.</textarea>
+<label>Mensagem de manutenção</label><textarea id="maintenanceMessage" rows="2">Luana até Henrique está passando por uma atualização. Volte em breve para continuar sua jornada.</textarea>
+<div class="linha"><input id="mandatoryUpdate" type="checkbox"><span>Atualização obrigatória</span></div>
+<div class="linha"><input id="maintenance" type="checkbox"><span>Modo manutenção</span></div>
+<button id="carregar" class="secundario">Carregar manifesto atual</button>
+<button id="salvar">Publicar no servidor</button>
+<button id="baixar" class="secundario">Baixar manifest.json (hospedagem estática)</button>
+<p id="resultado"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function manifesto(){
+ return {
+  latestVersion:$("latestVersion").value.trim(),
+  minimumVersion:$("minimumVersion").value.trim(),
+  mandatoryUpdate:$("mandatoryUpdate").checked,
+  maintenance:$("maintenance").checked,
+  downloadUrl:$("downloadUrl").value.trim(),
+  changelog:$("changelog").value.trim(),
+  message:$("message").value.trim(),
+  maintenanceMessage:$("maintenanceMessage").value.trim(),
+  serverStatus:$("maintenance").checked?"maintenance":"online"
+ };
+}
+function preencher(m){
+ for(const campo of ["latestVersion","minimumVersion","downloadUrl","changelog","message","maintenanceMessage"])
+  if(m[campo]!==undefined)$(campo).value=m[campo];
+ $("mandatoryUpdate").checked=!!m.mandatoryUpdate;
+ $("maintenance").checked=!!m.maintenance;
+}
+$("carregar").onclick=async()=>{
+ try{const r=await fetch("/manifest.json",{cache:"no-store"});preencher(await r.json());$("resultado").textContent="Manifesto atual carregado."}
+ catch(e){$("resultado").textContent="Não consegui carregar: "+e.message}
+};
+$("salvar").onclick=async()=>{
+ try{
+  const r=await fetch("/admin/manifest",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+$("token").value},body:JSON.stringify(manifesto())});
+  $("resultado").textContent="Servidor respondeu "+r.status+":\n"+await r.text();
+ }catch(e){$("resultado").textContent="Erro ao publicar: "+e.message}
+};
+$("baixar").onclick=()=>{
+ const blob=new Blob([JSON.stringify(manifesto(),null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="manifest.json";a.click();
+ $("resultado").textContent="manifest.json baixado. Suba esse arquivo para a hospedagem estática, substituindo o anterior.";
+};
+</script>
+</body>
+</html>
